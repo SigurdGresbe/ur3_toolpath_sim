@@ -1,0 +1,33 @@
+{
+  "schema": "ur3_toolpath_sim.layered_toolpath.v1",
+  "metadata": {
+    "name": "layered_sample",
+    "frame_id": "base_link",
+    "position_units": "mm",
+    "orientation_units": "rad",
+    "position_offset_xyz": [0.45, 0.0, 0.20],
+    "default_orientation_rpy": [0.0, 1.570796326795, 0.0]
+  },
+  "layers": [
+    {
+      "index": 0,
+      "z": 0.0,
+      "orientation_rpy": [0.0, 1.570796326795, 0.0],
+      "points": [
+        {"position": [0.0, 0.0, 0.0], "speed": 0.2, "extrude": 0.0},
+        {"position": [20.0, 0.0, 0.0], "speed": 0.2, "extrude": 0.2},
+        {"position": [20.0, 20.0, 0.0], "speed": 0.2, "extrude": 0.4}
+      ]
+    },
+    {
+      "index": 1,
+      "z": 2.0,
+      "orientation_rpy": [0.0, 1.570796326795, 0.0],
+      "points": [
+        {"position": [0.0, 0.0, 2.0], "speed": 0.2, "extrude": 0.5},
+        {"position": [20.0, 0.0, 2.0], "speed": 0.2, "extrude": 0.7},
+        {"position": [20.0, 20.0, 2.0], "speed": 0.2, "extrude": 0.9}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_ur3">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import my_ur3 urdf file -->
+    <xacro:include filename="$(find my_ur3)/urdf/ur3_mesh_based.urdf" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="my_ur3.ros2_control.xacro" />
+
+    <!-- Virtual TCP/probe frame. The probe direction is tcp_link +Z. -->
+    <link name="tcp_link">
+        <visual>
+            <origin xyz="0 0 -0.04" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.005" length="0.08"/>
+            </geometry>
+            <material name="TCPProbeRed">
+                <color rgba="1.0 0.05 0.05 1.0"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="tcp_fixed_joint" type="fixed">
+        <parent link="link_6"/>
+        <child link="tcp_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <xacro:my_ur3_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+
+</robot>

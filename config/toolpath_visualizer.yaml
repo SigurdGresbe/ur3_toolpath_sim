@@ -1,0 +1,25 @@
+toolpath_visualizer:
+  ros__parameters:
+    frame_id: base_link
+
+    publish_mesh: true
+    mesh_file: ""
+    mesh_position_xyz: [0.45, 0.0, 0.20]
+    mesh_orientation_rpy: [0.0, 0.0, 0.0]
+    # STL files from slicers are normally millimetres, while RViz uses metres.
+    mesh_scale_xyz: [0.001, 0.001, 0.001]
+    mesh_color_rgba: [0.7, 0.7, 0.75, 0.35]
+
+    publish_point_cloud: true
+    toolpath_file: ""
+    json_file: ""
+    use_json: false
+    gcode_file: ""
+    use_gcode: false
+    slicer_output_dir: /home/sasg/SlicerProgram/outputs
+    use_latest_slicer_output: false
+    position_units: mm
+    gcode_position_units: mm
+    position_offset_xyz: [0.45, 0.0, 0.20]
+    default_orientation_rpy: [0.0, 1.570796326795, 0.0]
+    point_stride: 25

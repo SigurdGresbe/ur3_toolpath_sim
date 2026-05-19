@@ -1,0 +1,7 @@
+# x/y/z are metres in the planning frame. roll/pitch/yaw are radians.
+# speed is interpreted as MoveIt velocity scaling in the range 0.01 to 1.0.
+x,y,z,roll,pitch,yaw,speed,extrude
+0.250,0.000,0.220,0.0,1.5708,0.0,0.20,0.0
+0.280,0.050,0.220,0.0,1.5708,0.0,0.20,1.0
+0.320,0.050,0.200,0.0,1.5708,0.0,0.15,1.0
+0.350,0.000,0.200,0.0,1.5708,0.0,0.15,0.0

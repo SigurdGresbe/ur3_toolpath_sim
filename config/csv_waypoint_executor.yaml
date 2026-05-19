@@ -1,0 +1,46 @@
+csv_waypoint_executor:
+  ros__parameters:
+    group_name: arm
+    ee_link: tcp_link
+    planning_frame: base_link
+    move_group_action: move_action
+    json_file: ""
+    use_json: false
+    gcode_file: ""
+    use_gcode: false
+    slicer_output_dir: /home/sasg/SlicerProgram/outputs
+    use_latest_slicer_output: false
+
+    # Safe default: generate plans but do not execute them.
+    execute: false
+
+    position_tolerance: 0.01
+    orientation_tolerance: 0.10
+    planning_time: 10.0
+    planning_attempts: 5
+    velocity_scaling: 0.2
+    acceleration_scaling: 0.2
+    orientation_units: rad
+
+    # The bundled SlicerProgram exports shell_points CSV coordinates in millimetres.
+    position_units: mm
+
+    # G-code positions are normally millimetres.
+    gcode_position_units: mm
+
+    # Offset applied after unit conversion. Use this to place slicer bed coordinates
+    # into the robot base_link frame, for example [0.45, -0.10, 0.18].
+    position_offset_xyz: [0.45, 0.0, 0.20]
+
+    # Captured desired TCP orientation. G-code A/B/C tool angles override this when present.
+    default_orientation_rpy: [0.0, 1.570796326795, 0.0]
+
+    # If true, capture the current tcp_link orientation at startup and use it
+    # for every waypoint. Useful after manually positioning the arm in RViz.
+    use_current_orientation: false
+
+    # SlicerProgram outputs can contain tens of thousands of points. The current
+    # executor plans point-by-point, so keep the first integration tests sparse.
+    # Set max_waypoints: 0 only after implementing chunked/Cartesian execution.
+    max_waypoints: 50
+    waypoint_stride: 1
